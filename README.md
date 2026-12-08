@@ -1,194 +1,68 @@
-# Diabetes Prediction Using Machine Learning
+# Diabetes Classification from NHANES Health Data
 
-A team data mining project exploring the use of NHANES health and laboratory data to classify diabetes status into three categories: normal, prediabetes, and diabetes.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white) ![Google Colab](https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white)
 
-## Project Overview
+A team data mining project (DATA 240, San José State University) that integrates six NHANES 2013–2014 health datasets, applies statistical analysis and feature selection, and builds machine learning models to classify participants as **normal**, **prediabetic** or **diabetic**.
 
-This project was completed as part of **DATA 240: Data Mining** at **San José State University**.
+## At a glance
 
-The objective was to investigate health, demographic, laboratory, dietary, and lifestyle-related variables associated with diabetes status and develop machine learning classification models.
+| | |
+|---|---|
+| **Data** | NHANES 2013–2014: demographics, diet, examination, labs, medications, questionnaires |
+| **Target** | 3 classes from glycohemoglobin (A1C): Normal < 5.7%, Prediabetes 5.7–6.4%, Diabetes ≥ 6.5% |
+| **Best result** | Random Forest, **84.2% accuracy**, F1 0.84 on the test set |
+| **Top features** | Age, glucose, triglycerides, iron, albumin and other lab measures |
 
-The project used data from the **2013–2014 National Health and Nutrition Examination Survey (NHANES)**. The original data was distributed across multiple files and categories, which were combined and processed to create a dataset for exploratory analysis, feature selection, and classification.
+## Workflow
 
-## Problem Statement
+1. **Data integration:** joined six NHANES files on the participant ID `SEQN` into one dataset.
+2. **Data cleaning:** profiled missing values, dropped sparse and duplicate columns, investigated A1C outliers, imputed with mean/median, renamed coded variables to readable names, and built the 3-class target.
+3. **Exploratory and statistical analysis:** distributions, correlation heatmaps, boxplots and violin plots; hypothesis testing with ANOVA, chi-square and t-tests.
+4. **Feature selection:** correlation, ANOVA F-test, chi-squared, RFE, logistic-regression coefficients, and tree-based importance (Random Forest, Extra Trees, CatBoost, XGBoost).
+5. **Modeling:** Decision Tree (baseline), Random Forest, Logistic Regression, CatBoost, SVM and Naive Bayes, with hyperparameter tuning for selected models.
 
-Diabetes is influenced by multiple factors, including age, laboratory measurements, health conditions, and lifestyle characteristics.
+## Results
 
-The project explored whether machine learning techniques could identify relevant features and classify individuals into three diabetes-status categories using the available NHANES data.
+Test-set results recorded in the final team notebook:
 
-The target variable was derived from glycohemoglobin (A1C):
-
-| Class | Category | A1C threshold used in the implementation |
-|---|---|---|
-| 0 | Normal | Below 5.7% |
-| 1 | Prediabetes | 5.7% to 6.4% |
-| 2 | Diabetes | 6.5% or higher |
-
-## Dataset
-
-**Source:** National Health and Nutrition Examination Survey (NHANES), 2013–2014.
-
-The project used data from six NHANES categories:
-
-- Demographics
-- Dietary data
-- Examination data
-- Laboratory measurements
-- Medications
-- Questionnaires
-
-The files were combined using the participant identifier `SEQN`.
-
-The original data contained a large number of variables, mixed data types, and missing values. The team selected relevant features and prepared a consolidated dataset for analysis.
-
-## Project Workflow
-
-### 1. Data Preparation and Cleaning
-
-The team performed data preparation activities that included:
-
-- Combining NHANES datasets using the participant identifier.
-- Examining missing-value counts and percentages.
-- Removing features with substantial missing data.
-- Identifying and removing duplicate columns and records.
-- Investigating glycohemoglobin outliers.
-- Applying missing-value imputation using statistical measures such as mean and median.
-- Renaming selected variables to make them easier to interpret.
-- Creating the three-class diabetes target variable.
-
-### 2. Exploratory Data Analysis
-
-Exploratory analysis was used to understand the distributions and relationships among selected variables.
-
-The notebooks include correlation analysis and visualizations such as histograms, boxplots, scatterplots, heatmaps, and violin plots.
-
-### 3. Feature Selection
-
-Multiple feature-selection approaches were explored to identify variables relevant to diabetes classification:
-
-- Correlation-based feature selection
-- ANOVA F-test
-- Chi-squared feature selection
-- Recursive Feature Elimination (RFE)
-- Logistic Regression-based feature selection
-- Random Forest feature importance
-- Extra Trees feature importance
-- CatBoost and XGBoost feature importance
-
-Features frequently identified as important included age, glucose, triglycerides, iron, albumin, and other laboratory or health-related measurements.
-
-### 4. Model Development
-
-The shared project notebook includes implementations or modeling sections for:
-
-- Decision Tree Classifier — baseline model
-- Random Forest Classifier
-- Logistic Regression
-- CatBoost Classifier
-- Support Vector Machine (SVM)
-- Naive Bayes
-
-The notebooks also contain sections exploring hyperparameter tuning for selected models.
-
-## Recorded Model Results
-
-The following results are recorded in the shared final notebook for the test dataset:
-
-| Model | Accuracy | F1 Score |
+| Model | Accuracy | F1 score |
 |---|---:|---:|
 | Decision Tree | 78.33% | 0.78 |
-| Random Forest | 84.21% | 0.84 |
+| **Random Forest** | **84.21%** | **0.84** |
 | Logistic Regression | 84.07% | 0.84 |
 | CatBoost | 84.07% | 0.84 |
 
-Random Forest recorded the highest accuracy among these four reported results.
+*SVM and Naive Bayes are implemented in the notebooks, but comparable final test metrics were not recorded. The F1 averaging method is not shown in the notebook output.*
 
-*Note: These are the results recorded in the project notebook. The notebook does not clearly specify the F1 averaging method in the displayed output. SVM and Naive Bayes are included in the modeling code, but comparable final test metrics are not recorded in the inspected notebook.*
+## My contributions (Shwetarani)
 
-## My Contributions — Shwetarani
+- **Laboratory data preparation:** cleaned the NHANES lab dataset, removed identifiers and duplicate columns, dropped features with more than 60% missing values, imputed the rest, and investigated A1C outliers.
+- **Statistical analysis:** descriptive statistics, correlation analysis between lab measures and A1C, and hypothesis testing (ANOVA, chi-square, t-tests) to guide feature selection.
+- **Feature selection and modeling:** contributed the lab features to the team dataset, worked on logistic-regression-based feature selection, and owned the SVM and Naive Bayes modeling tasks.
 
-My individual work focused on laboratory data preparation, statistical analysis, feature exploration, and selected classification-related tasks.
+## Tech stack
 
-**Laboratory data preparation**
+Python · pandas · NumPy · SciPy/statistical testing · Matplotlib · Seaborn · scikit-learn · CatBoost · XGBoost · Google Colab / Jupyter
 
-- Worked with the NHANES laboratory dataset.
-- Removed participant identifiers and duplicate columns.
-- Examined missing-value percentages and removed features with more than 60% missing values in the laboratory-specific analysis.
-- Imputed remaining missing values and investigated glycohemoglobin outliers.
+## Repository structure
 
-**Statistical analysis and exploratory data analysis**
-- Performed descriptive statistical analysis to understand variable distributions, central tendencies, variability, and missing-value patterns.
-- Conducted correlation analysis to examine relationships between laboratory measurements and glycohemoglobin.
-- Applied inferential statistical techniques, including hypothesis testing, to investigate relationships and differences among selected variables.
-- Used statistical tests such as ANOVA, chi-square, and t-tests as part of the team's statistical analysis.
-- Investigated outliers and assessed their potential impact on the analysis.
-- Used statistical findings to support feature exploration and selection.
+```text
+Data-Mining-Diabetes-Analysis/
+├── Raw Data Files/      # original NHANES CSV/Excel files
+├── Merged Data/         # combined and feature-selected datasets
+├── Cleaned Data/        # cleaning checkpoints
+├── Collab Notebooks/    # final team notebooks + individual member notebooks
+└── Project Report/      # pre-report (PDF and DOCX)
+```
 
-- Performed statistical analysis of laboratory measurements to understand their distributions and relationships with glycohemoglobin.
-- Examined missing-value patterns and assessed the distribution of laboratory variables.
-- Investigated outliers in glycohemoglobin measurements.
-- Conducted correlation analysis to identify positively and negatively associated laboratory features.
-- Used statistical findings to support feature exploration and selection.
+## Limitations
 
-**Feature selection and modeling**
-
-- Contributed laboratory feature selection to the consolidated team dataset.
-- Worked on Logistic Regression-based feature selection.
-- Was assigned SVM and Naive Bayes modeling tasks in the team's shared project plan.
-
-The shared project notes also list ensemble modeling as an assigned task, but the repository does not contain a clearly identifiable completed ensemble implementation; it is therefore not presented as a completed contribution here.
-
-## Tools and Technologies
-
-
-- **Statistical Analysis:**Statistical analysis: Descriptive statistics, hypothesis testing, ANOVA, chi-square tests, t-tests, correlation analysis, outlier analysis.
-- **Programming:** Python
-- **Data manipulation:** Pandas, NumPy
-- **Statistical analysis:** Descriptive statistics, correlation analysis, missing-value analysis, outlier analysis
-- **Data visualization:** Matplotlib, Seaborn
-- **Machine learning:** Scikit-learn, CatBoost, XGBoost
-- **Development environment:** Google Colab / Jupyter Notebook
-- **Dataset:** NHANES 2013–2014
+- An academic exercise, not a clinically validated diagnostic tool.
+- Uses a single NHANES survey cycle (2013–2014).
+- Imputation and feature-selection choices affect performance.
+- Some selected predictors include self-reported diabetes diagnosis; since the target comes from A1C, these should be checked for target leakage before treating the model as a screening tool.
+- Next steps: stronger validation, per-class metrics, leakage checks and a reproducible end-to-end pipeline.
 
 ## Team
 
-This was a collaborative four-person project completed for DATA 240 at San José State University.
-
-- Harsimran Kaur
-- Saumya Sinha
-- Shruthi Sathish
-- Shwetarani
-
-## Repository Structure
-
-```text
-Data-Mining-Project/
-│
-├── Cleaned Data/
-│
-├── Collab Notebooks/
-│   ├── Data_Mining_Code_Final_3_28.ipynb
-│   ├── Data_Mining_Code_Final_4_24.ipynb
-│   ├── Data_Mining_Code_Shruthi_29.ipynb
-│   ├── Shwta Rani/
-│   ├── Harsimran Kaur/
-│   └── Saumya Sinha/
-│
-├── Merged Data/
-│
-├── Project Report/
-│
-└── Raw Data Files/
-```
-
-## Limitations and Considerations
-
-- This project was developed as an academic machine learning exercise, not as a clinically validated diagnostic tool.
-- The dataset represents NHANES participants from the 2013–2014 survey cycle.
-- Missing-value treatment and feature selection decisions can affect model performance.
-- The selected predictors include self-reported diabetes diagnosis information. Because the target is derived from A1C, this variable should be reviewed for potential target-related information leakage before interpreting the results as a predictive screening model.
-- Further work would benefit from stronger validation, class-specific evaluation metrics, leakage checks, and a reproducible end-to-end pipeline.
-
-## Acknowledgment
-
-This project was completed collaboratively by the DATA 240 team at San José State University. The repository includes individual exploration notebooks and shared notebooks documenting the team's development process.
+Harsimran Kaur · Saumya Sinha · Shruthi Sathish · Shwetarani
